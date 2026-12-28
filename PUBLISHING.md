@@ -2,6 +2,10 @@
 
 These steps publish the five ASKAN channel servers to the official MCP Registry (`registry.modelcontextprotocol.io`). GitHub's MCP Registry (`github.com/mcp`) is curated separately and requires a follow-up request after the official registry entries are active.
 
+## Automated publishing (configured)
+
+This repository includes `.github/workflows/publish-mcp.yml`, which publishes all five servers using GitHub Actions OIDC (`id-token: write`) without a local GitHub login or PAT. Trigger it from **Actions → Publish to MCP Registry → Run workflow** or by pushing a `v*` tag. Pin `MCP_PUBLISHER_VERSION` deliberately when upgrading the workflow.
+
 ## Prerequisites
 
 1. Create an empty public GitHub repository named `askan-mcp` under `samwang0420-code`, then push this folder:

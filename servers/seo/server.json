@@ -1,0 +1,34 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.samwang0420-code/askan-seo",
+  "title": "ASKAN SEO & GEO MCP",
+  "description": "SEO and GEO diagnostics: keywords, traffic, backlinks, competitors, and live AI answers.",
+  "version": "1.0.0",
+  "websiteUrl": "https://askan.top/mcps",
+  "repository": {
+    "url": "https://github.com/samwang0420-code/askan-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.askan.top/seo/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "ASKAN workspace API key (starts with m_)",
+          "isRequired": true,
+          "isSecret": true,
+          "value": "Bearer {api_key}",
+          "variables": {
+            "api_key": {
+              "description": "ASKAN workspace API key",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

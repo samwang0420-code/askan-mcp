@@ -1,0 +1,41 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "askan-mcp",
+  "version": "1.0.0",
+  "description": "ASKAN MCP servers for Hermes: 117 research tools with transparent per-call pricing across SEO & GEO, search, social, e-commerce and knowledge.",
+  "author": {
+    "name": "ASKAN",
+    "url": "https://askan.top"
+  },
+  "homepage": "https://github.com/samwang0420-code/askan-mcp",
+  "repository": "https://github.com/samwang0420-code/askan-mcp",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "seo",
+    "geo",
+    "search",
+    "social",
+    "ecommerce",
+    "research"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "config_schema": {
+        "api_key": {
+          "type": "secret",
+          "env": "ASKAN_API_KEY",
+          "label": "ASKAN API key",
+          "description": "ASKAN workspace API key from https://askan.top (Console → Keys)."
+        }
+      },
+      "servers": {
+        "askan-seo": { "trust": "untrusted" },
+        "askan-search": { "trust": "untrusted" },
+        "askan-social": { "trust": "untrusted" },
+        "askan-ecommerce": { "trust": "untrusted" },
+        "askan-knowledge": { "trust": "untrusted" }
+      }
+    }
+  }
+}

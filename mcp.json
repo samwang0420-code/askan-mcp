@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "askan-seo": {
+      "type": "streamable-http",
+      "url": "https://mcp.askan.top/seo/mcp",
+      "headers": { "Authorization": "Bearer ${ASKAN_API_KEY}" }
+    },
+    "askan-search": {
+      "type": "streamable-http",
+      "url": "https://mcp.askan.top/search/mcp",
+      "headers": { "Authorization": "Bearer ${ASKAN_API_KEY}" }
+    },
+    "askan-social": {
+      "type": "streamable-http",
+      "url": "https://mcp.askan.top/social/mcp",
+      "headers": { "Authorization": "Bearer ${ASKAN_API_KEY}" }
+    },
+    "askan-ecommerce": {
+      "type": "streamable-http",
+      "url": "https://mcp.askan.top/ecommerce/mcp",
+      "headers": { "Authorization": "Bearer ${ASKAN_API_KEY}" }
+    },
+    "askan-knowledge": {
+      "type": "streamable-http",
+      "url": "https://mcp.askan.top/knowledge/mcp",
+      "headers": { "Authorization": "Bearer ${ASKAN_API_KEY}" }
+    }
+  }
+}

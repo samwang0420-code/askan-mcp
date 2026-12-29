@@ -1,14 +1,53 @@
 # ASKAN MCP Servers
 
-Metadata and documentation for the hosted **ASKAN** Model Context Protocol (MCP) servers.
+Metadata, Hermes Agent plugin files, and documentation for the hosted **ASKAN** Model Context Protocol (MCP) servers.
 
-ASKAN provides focused, fixed-price research tools for SEO & GEO, Search & SERP, Social & Media, E-commerce, and Knowledge & Data. Every endpoint uses the **Streamable HTTP** transport and authenticates with an ASKAN workspace API key.
+ASKAN provides focused research tools with transparent per-call pricing for SEO & GEO, Search & SERP, Social & Media, E-commerce, and Knowledge & Data. Every endpoint uses the **Streamable HTTP** transport and authenticates with an ASKAN workspace API key.
 
 - Website: https://askan.top
 - Tool catalog: https://askan.top/mcps
 - Transport: `streamable-http`
 - Auth header: `Authorization: Bearer <ASKAN_API_KEY>`
 - Get a key: https://askan.top → **Console → Keys**
+
+## Install in Hermes Agent
+
+This repository is an Agent Plugins v1 package (`plugin.json` + `mcp.json` + one skill) that connects Hermes to the five hosted ASKAN MCP servers.
+
+From the Hermes Marketplace, install the catalog entry:
+
+```bash
+hermes plugins install askan-mcp --enable
+```
+
+Or install directly from this repository:
+
+```bash
+hermes plugins install samwang0420-code/askan-mcp --no-enable
+hermes plugins enable askan-mcp
+```
+
+On first install Hermes prompts for `ASKAN_API_KEY`. If you already have a key in `~/.hermes/.env`, it skips the prompt. To set it later:
+
+```bash
+hermes config set ASKAN_API_KEY <your ASKAN workspace key>
+```
+
+Then start a new session (or run `/reload mcp`). Tools are namespaced by server, for example `mcp__askan-seo__seo_keyword_metrics` and `mcp__askan-social__find_social_profiles`.
+
+All five servers are marked `untrusted` inside Hermes because tool calls can spend ASKAN account credits. Hermes asks for approval before each non-read-only tool call and fails closed in unattended runs.
+
+### What Hermes connects to — and what it sends
+
+- `https://mcp.askan.top/seo/mcp` — 26 SEO & GEO tools
+- `https://mcp.askan.top/search/mcp` — 11 search tools
+- `https://mcp.askan.top/social/mcp` — 28 social tools
+- `https://mcp.askan.top/ecommerce/mcp` — 13 e-commerce tools
+- `https://mcp.askan.top/knowledge/mcp` — 39 knowledge tools
+
+That is 117 tools in total. The 11-tool core endpoint at `https://mcp.askan.top/mcp` remains available for existing integrations and manual `hermes mcp add` setups, but is not bundled in this package.
+
+**Disclosure:** This is a hosted-only connector with no local code, shell commands, background processes, files written, or telemetry. Every tool call goes to `mcp.askan.top`, and ASKAN forwards queries to third-party data providers; inputs and returned data also reach the user's model provider through the session. The tool list comes from the hosted server at run time and is not covered by the repository's pinned commit. Tool calls can consume paid ASKAN credits; failed or empty calls are free. The API key is stored by Hermes as `ASKAN_API_KEY` and sent only as an `Authorization: Bearer` header to `mcp.askan.top`.
 
 ## Server endpoints
 
